@@ -2,7 +2,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 
 // What time is it at your house? They're strongest from midnight to dawn.
 const now=new Date,h=now.getHours(),night=h<6,t=now.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
-$(".clock").textContent=night?`It's ${t}. They're all up. Tap a lit window.`:h>=20?`It's ${t}. They'll be up soon. Tap a lit window.`:`It's ${t}, so they're a bit see-through. Tap a lit window and look harder.`;
+$(".clock").textContent=night?`It's ${t}. They're all up. Tap a lit room.`:h>=20?`It's ${t}. They'll be up soon. Tap a lit room.`:`It's ${t}, so they're a bit see-through. Tap a lit room and look harder.`;
 
 // Any of .jpg .png .webp .jpeg works. The frame stays empty until one is found.
 const found={};

@@ -16,12 +16,6 @@ a{color:var(--hot)}:focus-visible{outline:3px solid var(--hot);outline-offset:3p
 h1{font-size:clamp(3.7rem,18.5vw,5.6rem);line-height:.84}
 .tag{font-size:1.4rem;line-height:1.25;margin-top:1rem;max-width:22rem}
 .clock{font-weight:800;margin-top:.5rem;max-width:21rem;line-height:1.3}
-.house{display:block;width:100%;max-width:34rem;margin:-.6rem auto -1px;overflow:visible}
-.house text{font:800 15px Alegreya,sans-serif;fill:#ffe3b0;paint-order:stroke;stroke:#0c1a1a;stroke-width:3.5px;stroke-linejoin:round}
-.lit{fill:#ffb964;animation:flick 6s var(--d,0s) infinite}.rose{fill:#ffb7a8}.dark{fill:#223a39}.bar[d]{fill:none;stroke:#13211f;stroke-width:1.6}
-@keyframes flick{0%,44%,48%,71%,100%{opacity:1}46%{opacity:.62}73%{opacity:.78}}
-.hot{cursor:pointer}.hot:hover .lit,.hot:focus-visible .lit{fill:#fff0c4;animation:none}.hot:hover text{fill:#fff}
-
 .intro{background:#1a2c2c;padding:2rem 0 5rem}
 h2{font-size:clamp(2.7rem,11vw,4.4rem)}
 .intro h2{color:#c9e6d6}.intro .wrap>p{margin-top:1.1rem;max-width:36rem}
@@ -128,3 +122,22 @@ dialog::backdrop{background:#070d0dcc}
 .below{position:relative;background:radial-gradient(26rem 24rem at 50% 58%,#070d0d 40%,#070d0d00),#070d0d;overflow:hidden}
 .below::before{content:"";position:absolute;inset:0;background:url(img/bg/eyes.svg) 50% 0/460px 470px;opacity:.55;animation:blink 7s infinite;-webkit-mask:radial-gradient(22rem 26rem at 50% 50%,#0000 55%,#000);mask:radial-gradient(22rem 26rem at 50% 50%,#0000 55%,#000)}
 .below>*{position:relative}@keyframes blink{0%,46%,50%,82%,86%,100%{opacity:.55}48%,84%{opacity:0}}
+
+/* painted house. Every room is a link, placed by where it is in the picture (1536 x 1024) */
+.hero{background:#0e2a2e;color:#eaf5ee}
+h1{color:#dff3e8;text-shadow:0 0 24px #0e2a2e,0 2px 3px #06181b}.tag,.clock{text-shadow:0 1px 3px #06181b,0 0 14px #0e2a2e}.clock{color:#ffcf8f}
+.house{position:relative;--ox:436;--oy:200;--sw:1100;--sh:1224;margin-top:-2.4rem}
+.house img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#0000,#000 7%);mask:linear-gradient(#0000,#000 7%)}
+.hot{position:absolute;left:calc((var(--x) - var(--ox))/var(--sw)*100%);top:calc((var(--y) + var(--oy))/var(--sh)*100%);width:calc(var(--w)/var(--sw)*100%);height:calc(var(--t)/var(--sh)*100%);display:grid;place-items:end center;text-decoration:none}
+.hot i{position:absolute;inset:-14%;background:radial-gradient(closest-side,#ffb04a70,#ffb04a00);mix-blend-mode:screen;animation:flick 6s infinite;transition:background-color .2s;pointer-events:none}
+.h-wade i{background-image:radial-gradient(closest-side,#5dff9a55,#5dff9a00)}.h-linus i{background-image:radial-gradient(closest-side,#ff7fa866,#ff7fa800)}.h-amos i{background-image:radial-gradient(closest-side,#d9f2e44d,#d9f2e400)}
+.hot b{position:relative;font-size:clamp(.95rem,1.5vw,1.45rem);line-height:1;padding:.22em .55em .28em;border-radius:99px;background:#081718d9;color:#ffe3b0;box-shadow:0 0 0 1.5px #ffb96499}
+.hot:hover b,.hot:focus-visible b{background:#ffb964;color:#182b2b}
+.tiny svg{width:36%;height:auto;display:block}.tiny:hover svg path{stroke:#ffb964}
+@keyframes flick{0%,44%,48%,71%,100%{opacity:1}46%{opacity:.35}73%{opacity:.6}}
+@media(min-width:820px){
+ .hero{display:block}
+ .title{position:absolute;inset:0 auto auto 0;padding:clamp(4.6rem,7vw,9rem) 0 0 clamp(1.8rem,3.4vw,5rem);width:40vw}
+ h1{font-size:7.3vw}.tag{font-size:clamp(1.2rem,2vw,2.2rem);max-width:24vw;margin-top:1.4vw}.clock{font-size:clamp(1rem,1.45vw,1.6rem);max-width:24vw}
+ .house{max-width:none;margin:0;--ox:0;--oy:0;--sw:1536;--sh:1024}.house img{-webkit-mask:none;mask:none}
+}
