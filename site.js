@@ -8,23 +8,23 @@ $(".clock").textContent=night?`It's ${t}. They're all up. Tap a lit room.`:h>=20
 const found={};
 function pic(path,cb){if(path in found){found[path]&&cb(found[path]);return}
  const ext=["webp","jpg","png","jpeg"];let i=0;const g=new Image;g.onload=()=>{found[path]=g.src;cb(g.src)};g.onerror=()=>++i<ext.length?g.src=`img/${path}.${ext[i]}`:found[path]="";g.src=`img/${path}.${ext[0]}`}
-const SHAPE={
- amos:'<path fill="currentColor" d="M100 22c-24 0-34 18-33 40 0 14 3 22 3 28 0 22 14 40 30 40s30-18 30-40c0-6 3-14 3-28 1-22-9-40-33-40zM64 116c-34 10-58 30-60 80v104h192V196c-2-50-26-70-60-80-6 18-20 28-36 28s-30-10-36-28z"/><path stroke="currentColor" stroke-width="7" fill="none" d="M176 300V60M160 60h32"/>',
- cosimo:'<path fill="currentColor" d="M100 28c-26 0-36 20-36 46 0 50-8 110-22 160h26l4-60h56l4 60h26c-14-50-22-110-22-160 0-26-10-46-36-46zM60 150c-24 10-40 30-44 70l-8 80h184l-8-80c-4-40-20-60-44-70l-40 60z"/>',
- wade:'<path fill="currentColor" d="M100 34c-22 0-32 16-32 38 0 26 14 46 32 46s32-20 32-46c0-22-10-38-32-38zM72 116c-36 8-58 24-60 74l-4 110h184l-4-110c-2-50-24-66-60-74-6 12-16 18-28 18s-22-6-28-18z"/><path fill="none" stroke="currentColor" stroke-width="7" d="M66 124c0 26 68 26 68 0"/>'};
-const empty=m=>`<div class="empty"><svg viewBox="0 0 200 300" aria-hidden="true">${SHAPE[m.id]||SHAPE.wade}</svg><span>His portrait isn't finished. ${m.first} won't sit still.</span></div>`;
+const empty=m=>`<div class="empty"><img class="gh" src="img/room/ghost-${m.id}.webp" alt="" onerror="this.remove()"><span>His portrait isn't finished. ${m.first} won't sit still.</span></div>`;
 const art=(m,el,cb)=>{el.innerHTML=empty(m);pic("men/"+m.id,s=>{el.innerHTML=`<img src="${s}" alt="${m.name}, ${m.title}">`;cb&&cb()})};
 const chip=m=>`<span class="chip ${m.id}" data-chip="${m.id}" aria-hidden="true">${m.first[0]}</span>`;
 const chips=r=>$$("[data-chip]",r).forEach(c=>pic("men/"+c.dataset.chip+"-face",s=>c.innerHTML=`<img src="${s}" alt="">`));
 
-$("#rooms").innerHTML=MEN.map(m=>`<section class="room ${m.id}" id="room-${m.id}" data-room="${m.room}"><div class="wrap"><div class="frame"></div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}. ${m.room}.</p><p class="hook">${m.hook}</p><p class="where">${m.where}</p><button class="go" data-man="${m.id}">Meet ${m.first}</button></div></div></section>`).join("");
-const frames=$$(".frame");MEN.forEach((m,i)=>art(m,frames[i],look));
+$("#rooms").innerHTML=MEN.map(m=>`<section class="room ${m.id}" id="room-${m.id}" data-room="${m.room}"><div class="wrap"><div class="port"><div class="frame"><span class="in"></span></div><img class="crest" src="img/room/crest-${m.id}.webp" width="460" height="182" alt="" loading="lazy"><span class="plate">${m.room}</span>${["l","r"].map(c=>`<span class="candle ${c}"><img src="img/room/sconce.webp" width="150" height="288" alt=""><i class="flame"></i></span>`).join("")}</div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}</p><p class="hook">${m.hook}</p><p class="where">${m.where}</p><button class="go" data-man="${m.id}">Meet ${m.first}</button></div></div><i class="fog"></i></section>`).join("");
+const frames=$$(".frame");MEN.forEach((m,i)=>art(m,frames[i].firstElementChild,look));
 
 // The more you look at him, the more solid he gets
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,low=night?.38:.14;let due=0;
 function look(){if(calm||due)return;due=requestAnimationFrame(()=>{due=0;const H=innerHeight;frames.forEach(f=>{const r=f.getBoundingClientRect(),off=Math.abs(r.top+r.height/2-H/2)/(H/2+r.height/2),k=Math.max(0,Math.min(1,(1-off)*1.5));f.style.setProperty("--look",(low+(1-low)*k*k*(3-2*k)).toFixed(3))})})}
 addEventListener("scroll",look,{passive:true});addEventListener("resize",look);look();
 
+// The candles light themselves when you walk in, and the bells ring for whoever you call
+const lights=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("on",e.isIntersecting)),{rootMargin:"-28% 0px -28% 0px"});$$(".room").forEach(s=>lights.observe(s));
+$(".bells").insertAdjacentHTML("beforeend",MEN.map(m=>`<a href="#room-${m.id}"><img src="img/room/bell.webp" width="130" height="162" alt="">${m.first}</a>`).join(""));
+$(".bells").addEventListener("click",e=>{const a=e.target.closest("a");if(!a||calm)return;e.preventDefault();a.classList.remove("ring");void a.offsetWidth;a.classList.add("ring");setTimeout(()=>{a.classList.remove("ring");$(a.getAttribute("href")).scrollIntoView()},620)});
 const lift=$(".lift");
 const at=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target;lift.hidden=s.matches(".hero,.below");lift.className="lift "+(s.id.replace("room-",""));lift.textContent="Back outside"}},{rootMargin:"-50% 0px -50% 0px"});
 $$(".hero,.intro,.room,.part,.below").forEach(s=>at.observe(s));
@@ -57,7 +57,8 @@ function mood(k){$$("button",mb).forEach(b=>b.setAttribute("aria-pressed",b.data
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("laugh");
 
 // Everybody sits in a circle, like a seance
-const NS="http://www.w3.org/2000/svg",ws=$("#websvg"),P=MEN.map((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/MEN.length;return[190+138*Math.cos(a),186+140*Math.sin(a)]}),seen=new Set;
+const NS="http://www.w3.org/2000/svg",ws=$("#websvg"),P=MEN.map((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/MEN.length;return[190+128*Math.cos(a),178+124*Math.sin(a)]}),seen=new Set;
+ws.insertAdjacentHTML("afterbegin",'<image href="img/room/table.webp" x="-6" y="-10" width="392" height="392"/>');
 MEN.forEach((m,i)=>{for(const k in m.ties){const j=MEN.indexOf(by(k)),key=[i,j].sort().join();if(seen.has(key))continue;seen.add(key);
  const l=document.createElementNS(NS,"path");l.setAttribute("d",`M${P[i]}Q190 186 ${P[j]}`);l.setAttribute("class","tie");l.dataset.k=key;ws.append(l)}});
 MEN.forEach((m,i)=>{const g=document.createElementNS(NS,"g");g.setAttribute("class","node");g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",m.name);g.setAttribute("transform",`translate(${P[i]})`);
@@ -69,7 +70,7 @@ function web(n){$$(".tie",ws).forEach(l=>l.classList.toggle("on",l.dataset.k.spl
  $(".webtext").innerHTML=`<h3>${MEN[n].name}</h3>${ties(MEN[n])}${also(MEN[n])}`}
 web(6);
 
-$(".secrets").innerHTML=SECRETS.map(([id,q,a])=>`<button class="secret ${id}" aria-expanded="false"><b>${q.replaceAll("'","’")}</b><span class="cover">Spoils ${by(id).first}. Tap to open it.</span><span class="truth">${a}</span></button>`).join("");
+$(".secrets").innerHTML=SECRETS.map(([id,q,a])=>`<button class="secret ${id}" aria-expanded="false"><b>${q.replaceAll("'","’")}</b><i class="wax"></i><span class="cover">Spoils ${by(id).first}. Tap to break the seal.</span><span class="truth">${a}</span></button>`).join("");
 $(".secrets").addEventListener("click",e=>{const d=e.target.closest(".secret");if(d)d.setAttribute("aria-expanded",d.getAttribute("aria-expanded")!=="true")});
 
 // The little black door
