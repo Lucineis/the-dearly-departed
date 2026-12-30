@@ -40,11 +40,10 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="sub">${m.title}, ${m.age} forever.<br>Died ${m.died}.</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.first}</a>`:""}
  <p class="quote">“${m.quote.replaceAll("'","’")}”</p>
- <h3>Who you are</h3><div class="girl"><div><b>${m.girl.name}</b><p>${m.you}.</p><p>${m.girl.look}.</p><p>Comes with ${m.girl.pet}.</p></div></div>
+
  <h3>Tangled up with</h3>${ties(m)}${also(m)}
  <button class="copy">Copy the link to this page</button></div></div>`;
  art(m,$(".man",dlg));
- pic("girls/"+m.id,s=>{const g=$(".girl",dlg);if(dlg.className===m.id&&g&&!$(".girlpic",g))g.insertAdjacentHTML("afterbegin",`<div class="pic girlpic"><img src="${s}" alt="${m.girl.name}"></div>`)});
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | The Dearly Departed"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
