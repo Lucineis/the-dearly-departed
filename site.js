@@ -39,6 +39,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  dlg.innerHTML=`<div class="top"><button class="close">Close</button></div><div class="prof"><div class="pic man"></div><div class="info">
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="sub">${m.title}, ${m.age} forever.<br>Died ${m.died}.</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.first}</a>`:""}
+ <img class="ban" src="img/banners/${m.id}.${calm?"jpg":"webp"}" width="960" height="320" alt="${m.name}, ${m.title}, fading in and out like a ghost" onerror="this.remove()">
  <p class="quote">“${m.quote.replaceAll("'","’")}”</p>
 
  <h3>Tangled up with</h3>${ties(m)}${also(m)}
