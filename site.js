@@ -80,4 +80,4 @@ const door=$(".black"),say=$(".reply"),ans=$(".answers");let k=0;
 door.addEventListener("click",()=>{door.classList.remove("k");void door.offsetWidth;door.classList.add("k");say.textContent=K[Math.min(k,2)];ans.hidden=k<2;k++});
 ans.addEventListener("click",e=>{const a=e.target.dataset.a;if(!a)return;ans.hidden=true;k=0;
  if(a==="run"){say.textContent="";$("#top").scrollIntoView();return}
- say.textContent=a==="in"?"Seven dead men have just yelled “NO!” from upstairs. Somewhere, a tray drops.":"There's a long, long silence. You get the feeling that nobody's ever asked before. He'll be along. Save him for last."});
+ say.textContent=a==="in"?"Every dead man in the house has just yelled “NO!” from upstairs. Somewhere, a tray drops.":"There's a long, long silence. You get the feeling that nobody's ever asked before. He'll be along. Save him for last."});
