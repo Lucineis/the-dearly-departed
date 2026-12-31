@@ -252,3 +252,5 @@ dialog{background:linear-gradient(#0004,#0004),var(--p) 50% 0/var(--ps) var(--bg
 .tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
 /* moving banner on his page */
 .ban{display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:3;margin:2rem -1.25rem 1.4rem;box-shadow:0 .5rem 1.4rem #000a}@media(min-width:52rem){.ban{width:100%;margin-inline:0}}
+/* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
+html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
