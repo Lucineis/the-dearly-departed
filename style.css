@@ -247,3 +247,6 @@ dialog{background:linear-gradient(#0004,#0004),var(--p) 50% 0/var(--ps) var(--bg
 .black .crack{width:9.4rem;height:4px;margin-top:-5px;filter:blur(2px)}
 @media(min-width:820px){.port{margin-top:0}.bells{max-width:none}.bells a{flex-basis:14%}.intro .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:4rem;align-content:start}.intro .wrap>*{grid-column:1}.intro .bells{grid-column:2;grid-row:1/span 6;align-self:center;padding:2rem 1rem 1.8rem;gap:1.8rem 0}.intro .bells a{flex-basis:25%}.intro .bells img{width:84px}}
 .black .crack{padding:0}
+
+/* the painted bottle, straight off the bar */
+.tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
