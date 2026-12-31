@@ -24,7 +24,7 @@ h2{font-size:clamp(2.7rem,11vw,4.4rem)}
 
 /* every room has its own wallpaper */
 .cosimo{--bg:#3a1c3d;--ink:#f7e6f2;--hot:#f2c14e;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%2374407a'%3E%3Cpath d='M30 12a14 14 0 1 0 0 26 17 17 0 0 1 0-26z'/%3E%3Cpath d='M68 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/g%3E%3C/svg%3E")}
-.wade{--bg:#26353f;--ink:#e8f0f4;--hot:#ff7a59;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Cg stroke='%2314202a' stroke-width='2' fill='none'%3E%3Cpath d='M0 1h120M0 33h120M40 1v32M100 33v31'/%3E%3C/g%3E%3Cg fill='%2314202a'%3E%3Ccircle cx='46' cy='8' r='1.8'/%3E%3Ccircle cx='46' cy='26' r='1.8'/%3E%3Ccircle cx='94' cy='41' r='1.8'/%3E%3Ccircle cx='94' cy='57' r='1.8'/%3E%3C/g%3E%3C/svg%3E")}
+.nash{--bg:#26353f;--ink:#e8f0f4;--hot:#ff7a59;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Cg stroke='%2314202a' stroke-width='2' fill='none'%3E%3Cpath d='M0 1h120M0 33h120M40 1v32M100 33v31'/%3E%3C/g%3E%3Cg fill='%2314202a'%3E%3Ccircle cx='46' cy='8' r='1.8'/%3E%3Ccircle cx='46' cy='26' r='1.8'/%3E%3Ccircle cx='94' cy='41' r='1.8'/%3E%3Ccircle cx='94' cy='57' r='1.8'/%3E%3C/g%3E%3C/svg%3E")}
 .matthias{--bg:#4b1621;--ink:#fae9e4;--hot:#f0b469;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='110'%3E%3Cg fill='%2384303f'%3E%3Cpath d='M40 6c10 14 22 20 22 34S50 62 40 76C30 62 18 54 18 40S30 20 40 6zm0 18c-5 8-11 10-11 17s6 11 11 18c5-7 11-11 11-18s-6-9-11-17z' fill-rule='evenodd'/%3E%3Cpath d='M0 61c5 7 11 10 11 17s-6 11-11 18zM80 61c-5 7-11 10-11 17s6 11 11 18z'/%3E%3C/g%3E%3C/svg%3E")}
 .johnny{--bg:#6b3414;--ink:#fff0dc;--hot:#ffc94a;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cg fill='none' stroke='%23a4581f' stroke-width='9'%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3Ccircle r='15'/%3E%3Ccircle cx='100' r='15'/%3E%3Ccircle cy='100' r='15'/%3E%3Ccircle cx='100' cy='100' r='15'/%3E%3C/g%3E%3C/svg%3E")}
 .linus{--bg:#d9dfd6;--ink:#2a2430;--hot:#94193a;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23a3b3a2' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M24 24c0-7 11-7 11 1s-15 9-16-2S37 8 41 22 20 44 13 30'/%3E%3Cpath d='M29 40c4 12 1 22-7 32M27 54c8-3 11 0 14 5M24 64c-7-3-10-1-14 3'/%3E%3Cpath d='M69 69c0-7 10-7 10 1s-14 8-15-2 17-14 21-1-20 21-26 8'/%3E%3C/g%3E%3C/svg%3E")}
@@ -130,7 +130,7 @@ h1{color:#dff3e8;text-shadow:0 0 24px #0e2a2e,0 2px 3px #06181b}.tag,.clock{text
 .house img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#0000,#000 7%);mask:linear-gradient(#0000,#000 7%)}
 .hot{position:absolute;left:calc((var(--x) - var(--ox))/var(--sw)*100%);top:calc((var(--y) + var(--oy))/var(--sh)*100%);width:calc(var(--w)/var(--sw)*100%);height:calc(var(--t)/var(--sh)*100%);display:grid;place-items:end center;text-decoration:none}
 .hot i{position:absolute;inset:-14%;background:radial-gradient(closest-side,#ffb04a70,#ffb04a00);mix-blend-mode:screen;animation:flick 6s infinite;transition:background-color .2s;pointer-events:none}
-.h-wade i{background-image:radial-gradient(closest-side,#5dff9a55,#5dff9a00)}.h-linus i{background-image:radial-gradient(closest-side,#ff7fa866,#ff7fa800)}.h-amos i{background-image:radial-gradient(closest-side,#d9f2e44d,#d9f2e400)}
+.h-nash i{background-image:radial-gradient(closest-side,#5dff9a55,#5dff9a00)}.h-linus i{background-image:radial-gradient(closest-side,#ff7fa866,#ff7fa800)}.h-amos i{background-image:radial-gradient(closest-side,#d9f2e44d,#d9f2e400)}
 .hot b{position:relative;font-size:clamp(.95rem,1.5vw,1.45rem);line-height:1;padding:.22em .55em .28em;border-radius:99px;background:#081718d9;color:#ffe3b0;box-shadow:0 0 0 1.5px #ffb96499}
 .hot:hover b,.hot:focus-visible b{background:#ffb964;color:#182b2b}
 .tiny svg{width:36%;height:auto;display:block}.tiny:hover svg path{stroke:#ffb964}
@@ -144,7 +144,7 @@ h1{color:#dff3e8;text-shadow:0 0 24px #0e2a2e,0 2px 3px #06181b}.tag,.clock{text
 
 /* === furnishings: carved gold, candles, velvet paper === */
 :root{--gilt:linear-gradient(176deg,#fff6d6 8%,#f3cf7e 34%,#b9802f 52%,#ffe9ad 66%,#c48a35 92%)}
-.cosimo{--bg:#2d1233;--p:url(img/room/paper-cosimo.webp);--ps:170px}.wade{--bg:#1c2a33;--p:url(img/room/paper-wade.webp);--ps:440px}.matthias{--bg:#3d0d18;--p:url(img/room/paper-matthias.webp);--ps:180px}
+.cosimo{--bg:#2d1233;--p:url(img/room/paper-cosimo.webp);--ps:170px}.nash{--bg:#1c2a33;--p:url(img/room/paper-nash.webp);--ps:440px}.matthias{--bg:#3d0d18;--p:url(img/room/paper-matthias.webp);--ps:180px}
 .johnny{--bg:#4c1f09;--p:url(img/room/paper-johnny.webp);--ps:170px}.linus{--bg:#e3e7de;--p:url(img/room/paper-linus.webp);--ps:180px}.amos{--bg:#152f1f;--p:url(img/room/paper-amos.webp);--ps:200px}.mickey{--bg:#23130d;--p:url(img/room/paper-mickey.webp);--ps:210px}
 h2{font-size:clamp(2.9rem,12vw,4.8rem)}
 .intro h2,.part h2,.words h2,.info h2,.webtext h3,.picks b{background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #0009);padding:.06em .12em .14em .06em;margin-left:-.06em}
@@ -154,7 +154,7 @@ h2{font-size:clamp(2.9rem,12vw,4.8rem)}
 /* carved cornice along the ceiling, wood along the floor */
 .room::before,.part::before,.intro::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:url(img/room/cornice.webp) 50% 0/68px 34px;box-shadow:0 10px 18px #0009;z-index:1}
 .intro::after,.part::after,.room::after{height:118px;background:linear-gradient(#0006,#0000 14%,#0000 70%,#0008),url(img/room/panel.webp) 50% 0/118px 118px,var(--wood,#1d3b38);background-blend-mode:normal,multiply,normal}
-.cosimo{--wood:#6b3a78}.wade{--wood:#4d6674}.matthias{--wood:#8a3a38}.johnny{--wood:#a85c26}.linus.room{--wood:#f4f3ea}.amos{--wood:#4b7a50}.mickey{--wood:#7a452b}.intro,.part{--wood:#3f7a72}
+.cosimo{--wood:#6b3a78}.nash{--wood:#4d6674}.matthias{--wood:#8a3a38}.johnny{--wood:#a85c26}.linus.room{--wood:#f4f3ea}.amos{--wood:#4b7a50}.mickey{--wood:#7a452b}.intro,.part{--wood:#3f7a72}
 .intro,.part,.room{padding-top:6rem;padding-bottom:calc(118px + 4.5rem)}
 .room{background:url(img/bg/web.svg) 100% 34px/clamp(5.5rem,15vw,10rem) no-repeat,radial-gradient(46rem 36rem at 50% 26%,color-mix(in srgb,#ffb250 calc(var(--lit,0)*46%),transparent),transparent 76%),linear-gradient(90deg,#0009,#0000 24% 76%,#0009),linear-gradient(#0007,#0000 30% 74%,#0009),var(--p) 50% 0/var(--ps) var(--bg);overflow:hidden}
 .room.linus{background:radial-gradient(46rem 36rem at 50% 26%,color-mix(in srgb,#fff1cf calc(var(--lit,0)*80%),transparent),transparent 76%),linear-gradient(90deg,#4a58503d,#0000 24% 76%,#4a58503d),var(--p) 50% 0/var(--ps) var(--bg)}

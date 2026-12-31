@@ -5,13 +5,13 @@ window.MEN=[
  about:"The Great Vey spoke to the dead for three duchesses and two presidents, and he'll happily show you how he rigged it. He's vain, he's slinky, he screams at moths, and his head's always in your lap. There's one thing that you should know. When he's holding your bare hand, he can't lie. He's furious about it.",
  quote:"The table's on a hinge, the ghost is on a string, and the accent's on loan. The cheekbones are real.",
  you:"The antique magic expert who's here to sell his trunk",girl:{name:"Tabitha Sung",look:"Pale lilac hair to her waist, one plum brown eye and one jade green",pet:"Presto, a very round black rabbit who keeps disappearing"},
- ties:{wade:"Sworn enemies. Best friends. Don't tell either one.",johnny:"They share jewelry.",amos:"They have tea together when it gets loud under the floor.",matthias:"Read his palm once. Neither of them will talk about it."}},
-{id:"wade",name:"Wade Mercer",first:"Wade",title:"The Ghost Hunter",age:39,died:"2009. Don't bring it up",room:"The attic",moods:["laugh","mean","cry"],
+ ties:{nash:"Sworn enemies. Best friends. Don't tell either one.",johnny:"They share jewelry.",amos:"They have tea together when it gets loud under the floor.",matthias:"Read his palm once. Neither of them will talk about it."}},
+{id:"nash",name:"Nash Mercer",first:"Nash",title:"The Ghost Hunter",age:39,died:"2009. Don't bring it up",room:"The attic",moods:["laugh","mean","cry"],
  hook:"There's no such thing as ghosts. He walked through a door to tell you that.",
  where:"Cameras, cold coffee, and a corkboard that says NOT GHOSTS.",
- about:"Wade hosted 104 episodes of a show that proves ghosts aren't real. He's been filming the finale for seventeen years, and he thinks that he's a bit behind. He can't smell his coffee. Every meter in the house goes off when he walks by. It's a gas leak, okay? He's been calling it in since 2009, and you're the first one who ever came.",
+ about:"Nash hosted 104 episodes of a show that proves ghosts aren't real. He's been filming the finale for seventeen years, and he thinks that he's a bit behind. He can't smell his coffee. Every meter in the house goes off when he walks by. It's a gas leak, okay? He's been calling it in since 2009, and you're the first one who ever came.",
  quote:"I didn't walk through the door. It's an old door. It's got, like, give.",
- you:"The gas company technician who finally picked up the ticket",girl:{name:"Nell Sparks",look:"Bouncy buttercup curls, one violet blue eye and one honey gold",pet:"Backup, a fat yellow canary who sings his head off at Wade"},
+ you:"The gas company technician who finally picked up the ticket",girl:{name:"Nell Sparks",look:"Bouncy buttercup curls, one violet blue eye and one honey gold",pet:"Backup, a fat yellow canary who sings his head off at Nash"},
  ties:{mickey:"Owes him eleven thousand dollars.",linus:"Got married to him once, by mistake.",amos:"The only one he never argues with.",johnny:"Used to own the T-shirt.",cosimo:"Has spent years trying to prove he's a phony."}},
 {id:"matthias",name:"Matthias Greaves",first:"Matthias",title:"The Master",age:49,died:"November 9, 1874, at 3:11 in the morning",room:"The master bedroom",moods:["mean","cry"],
  hook:"You inherited the house. He built it. You're on his side of the bed.",
@@ -47,7 +47,7 @@ window.MEN=[
  about:"He ran the best speakeasy north of Boston, right up until somebody shot him in it. Ask him who and you'll get a different story every time. The paper says that you own him now, and he's thrilled. He cheats at cards, and so do you, and he hasn't had this much fun in a hundred years. He can't taste a thing, so eat slowly, and tell him about the cheese.",
  quote:"I ain't cheatin'. I'm just better prepared.",
  you:"The card shark who owns him, on paper",girl:{name:"Cleo Marchand",look:"Platinum finger waves, one amber eye and one icy blue",pet:"Ante, a white ferret who steals watches"},
- ties:{johnny:"His best friend and partner in crime.",matthias:"Plays him at chess every Sunday, and cheats.",cosimo:"The only one who won't play cards with him.",wade:"Holds an IOU for eleven thousand dollars.",amos:"Leaves him alone near the cellar door. Everybody does."}}
+ ties:{johnny:"His best friend and partner in crime.",matthias:"Plays him at chess every Sunday, and cheats.",cosimo:"The only one who won't play cards with him.",nash:"Holds an IOU for eleven thousand dollars.",amos:"Leaves him alone near the cellar door. Everybody does."}}
 ];
 window.MOODS={
  laugh:["Make me laugh","They're dead, not boring."],
@@ -57,7 +57,7 @@ window.MOODS={
  cry:["Make me cry","You asked for it."]};
 window.SECRETS=[
  ["cosimo","Is he really a fake?","No. He's heard the dead since he was six, every one of them, all the time. What they had to say was hardly ever kind, so he bought some string and made up something nicer."],
- ["wade","Who's he looking for up there?","Himself. The house really did fill up with gas that night. He carried four people out, he counted them on the grass, and he went back in for the fifth. He'd forgotten to count himself."],
+ ["nash","Who's he looking for up there?","Himself. The house really did fill up with gas that night. He carried four people out, he counted them on the grass, and he went back in for the fifth. He'd forgotten to count himself."],
  ["matthias","Did he fall down the stairs?","He tells everybody that he did. Mrs. Pell pushed him. She's brought him his tea every day since, and she's never said a word about it."],
  ["johnny","Did he overdose?","No. He'd been clean for eleven months and two days. The chandelier fell on him, and his manager put a needle on the floor, because it'd sell more records."],
  ["linus","Did his bride poison him?","She never touched his glass. His mother poisoned the bride's. It had a chip in the rim, and he had lovely manners, so he swapped it for his own."],
