@@ -318,6 +318,9 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 .sec #websvg{width:calc(100% + 3rem);max-width:36rem;margin:0 -1.5rem;justify-self:center}.sec .webtext{--bg:#1a110b;margin-inline:-.7rem}
 .sec .secrets>*{width:calc(100% + 1.2rem);margin-inline:-.6rem}
 @media(min-width:820px){.sec .wrap{width:min(100%,calc(var(--fw)*.72));max-width:none}.sec.intro .wrap{display:block}.sec.intro .wrap>p:not(.jump){max-width:40rem;margin-inline:auto}.sec .rules{width:fit-content;max-width:40rem;margin-inline:auto}.sec .bells{max-width:44rem;margin:2.6rem auto 0;padding:1.6rem 1rem 1.4rem}.sec .bells a{flex-basis:14%}.sec .jump{justify-content:center}.sec .webbox{grid-template-columns:1.15fr 1fr;gap:3rem;align-items:center}.sec #websvg{width:100%;margin:auto}.sec .webtext,.sec .secrets>*{margin-inline:0;width:100%}.sec .lede{max-width:38rem}}
+/* a look inside his room */
+.look{margin:1.3rem -.2rem 0;padding:4px;background:linear-gradient(135deg,#f0c873,#8a5415 30%,#f0c873 52%,#8a5415 78%,#f0c873);box-shadow:0 0 0 2px #140a04,0 .7rem 1.3rem #000b}.look img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;box-shadow:0 0 0 2px #140a04}
+.info .look{margin:1.8rem 0 2.6rem}.look figcaption{background:var(--wall);padding:.8rem 1rem 1rem;margin-top:2px;line-height:1.35;text-align:center;text-wrap:balance}.look figcaption b{display:block;font:900 1.6rem/1.1 var(--h);color:var(--hot);margin-bottom:.25rem}
 /* tidy corners */
 .sec .webtext h3{text-align:center;margin:.5rem 0 0}.sec .webtext{padding-top:1.1rem;padding-bottom:1.6rem}.sec .also{text-align:center;text-wrap:balance}
 .sec .bells{border:20px solid #0000;border-image:url(img/room/thin.webp) 118/64px stretch;padding:1.3rem 0 1.1rem;background-clip:border-box}
