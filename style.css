@@ -260,3 +260,65 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 .linus{--bg:#3b2b38;--ink:#f8eef1;--hot:#ffa9bd}.linus.room{--wood:#4d4650}
 .room.linus,.linus .frame .in,.secret.linus{background-blend-mode:multiply}
 .linus .words h2,.words h2.w,.info .w,.linus.room .words h2,dialog.linus .info h2{background-image:linear-gradient(176deg,#ffd3dd,#ff8fab 45%,#ffc2d0 62%,#e8688a)}
+
+/* === painted rooms: the top stays at the top, the middle repeats, the bottom stays at the bottom === */
+:root{--fw:114vw}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.p-cosimo{--f1:url(img/frames/cosimo-top.webp);--f2:url(img/frames/cosimo-mid.webp);--f3:url(img/frames/cosimo-bot.webp);--join:0.4458;--open:0.34;--sill:0.45;--wall:#150719}
+.p-nash{--f1:url(img/frames/nash-top.webp);--f2:url(img/frames/nash-mid.webp);--f3:url(img/frames/nash-bot.webp);--join:0.4116;--open:0.34;--sill:0.47;--wall:#0b131c}
+.p-matthias{--f1:url(img/frames/matthias-top.webp);--f2:url(img/frames/matthias-mid.webp);--f3:url(img/frames/matthias-bot.webp);--join:0.4819;--open:0.31;--sill:0.6;--wall:#160509}
+.p-johnny{--f1:url(img/frames/johnny-top.webp);--f2:url(img/frames/johnny-mid.webp);--f3:url(img/frames/johnny-bot.webp);--join:0.5261;--open:0.42;--sill:0.6;--wall:#160803}
+.p-linus{--f1:url(img/frames/linus-top.webp);--f2:url(img/frames/linus-mid.webp);--f3:url(img/frames/linus-bot.webp);--join:0.4659;--open:0.3;--sill:0.5;--wall:#170e16}
+.p-amos{--f1:url(img/frames/amos-top.webp);--f2:url(img/frames/amos-mid.webp);--f3:url(img/frames/amos-bot.webp);--join:0.5181;--open:0.36;--sill:0.52;--wall:#0a130e}
+.p-mickey{--f1:url(img/frames/mickey-top.webp);--f2:url(img/frames/mickey-mid.webp);--f3:url(img/frames/mickey-bot.webp);--join:0.5944;--open:0.38;--sill:0.66;--wall:#120806}
+.p-door{--f1:url(img/frames/door-top.webp);--f2:url(img/frames/door-mid.webp);--f3:url(img/frames/door-bot.webp);--join:0.7269;--open:0.36;--sill:0.6;--wall:#060708}
+.room.painted{background:var(--f3) 50% 100%/var(--fw) auto no-repeat,var(--f1) 50% 0/var(--fw) auto no-repeat,var(--f2) 50% calc(var(--fw)*var(--join))/var(--fw) auto repeat-y,linear-gradient(#000a,#000a),var(--p) 50% 0/var(--ps) var(--wall);background-blend-mode:normal;padding:calc(var(--fw)*var(--open)) 0 calc(var(--fw)*var(--sill));transition:none}
+.room.painted::before,.room.painted::after{display:none}
+/* the room is dark until you walk in */
+.dusk{position:absolute;inset:0;background:#05080cb8;transition:opacity 1.3s .15s;pointer-events:none}.on>.dusk{opacity:0}
+.room.painted .wrap{position:relative;z-index:1}.room.painted>.fog{opacity:.35}
+.painted .port{width:min(100% - 3.4rem,25rem);margin-top:3.6rem}.painted .frame{border-width:clamp(28px,8vw,46px)}
+
+/* his banner, hung right across the room */
+.marquee{position:relative;margin:0 -1.25rem;padding:4px 0;background:linear-gradient(90deg,#8a5415,#f0c873 20%,#c48a35 50%,#f0c873 80%,#8a5415);box-shadow:0 0 0 2px #140a04,0 1.1rem 2rem #000c,0 0 2.4rem color-mix(in srgb,var(--hot) 45%,transparent)}
+.marquee img{display:block;width:100%;height:auto;aspect-ratio:3;background:var(--bg);box-shadow:0 0 0 2px #140a04}
+.marquee::before,.marquee::after{content:"";position:absolute;left:50%;width:min(46%,15rem);height:20px;translate:-50% 0;background:var(--gilt);-webkit-mask:var(--fin) 50%/contain no-repeat;mask:var(--fin) 50%/contain no-repeat}
+.marquee{--fin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cpath d='M120 0l12 12-12 12-12-12zM104 12C84 0 52 2 46 12c-3 7 8 9 10 3M104 12C84 24 52 22 46 12M136 12c20-12 52-10 58 0 3 7-8 9-10 3M136 12c20 12 52 10 58 0M46 12H6l-6 0M194 12h46' fill='%23000' stroke='%23000' stroke-width='2.4' fill-rule='evenodd'/%3E%3C/svg%3E")}
+.marquee::before{display:none}.marquee::after{bottom:-22px}
+.port{margin-top:6.4rem}.painted .port{margin-top:5.6rem}
+
+/* fancier cards and buttons */
+.words{width:min(100%,27rem);margin-inline:auto;justify-self:center}.painted .words{width:min(100% - 2.6rem,27rem);background:linear-gradient(color-mix(in srgb,var(--wall) 86%,#0000),color-mix(in srgb,var(--wall) 86%,#0000))}
+.words .hook{margin-top:.4rem;font-size:1.6rem;color:color-mix(in srgb,var(--hot) 55%,#fff)}
+.words .hook::after{content:"";display:block;height:13px;width:8.5rem;margin:.9rem auto 0;background:var(--gilt);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 18'%3E%3Cpath d='M90 0l8 9-8 9-8-9zM76 9c-20-9-44-2-76 0 32 2 56 9 76 0zM104 9c20-9 44-2 76 0-32 2-56 9-76 0z'/%3E%3C/svg%3E") 50%/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 18'%3E%3Cpath d='M90 0l8 9-8 9-8-9zM76 9c-20-9-44-2-76 0 32 2 56 9 76 0zM104 9c20-9 44-2 76 0-32 2-56 9-76 0z'/%3E%3C/svg%3E") 50%/contain no-repeat}
+.go{position:relative;isolation:isolate;font-family:var(--h);font-weight:900;font-size:1.45rem;padding:.35rem 1.1rem;margin-top:1.7rem;transition:filter .25s,translate .25s}
+.go::before{content:"";position:absolute;z-index:-1;inset:-20px -26px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hot) 75%,transparent),transparent);opacity:.35;transition:opacity .25s}
+.go:hover::before,.go:focus-visible::before{opacity:.9}.go:hover{translate:0 -2px}.go:active{translate:0 2px}
+@media(min-width:820px){
+ :root{--fw:min(100vw,74rem)}
+ .room.painted .wrap,.room .wrap{max-width:60rem;grid-template-columns:1fr 1fr;gap:5rem 3rem;padding-inline:1.25rem;align-items:center}.room.painted .wrap{width:min(100%,calc(var(--fw)*.76));max-width:none}
+ .room:nth-child(even) .wrap{padding-inline:1.25rem}
+ .marquee{grid-column:1/-1;margin:0;padding:5px}.port,.painted .port{margin:0 auto;width:min(100%,25.5rem)}.words,.painted .words{width:100%;margin:0;padding:1.8rem 1.2rem 1.7rem}
+ .candle.l{left:-1.6rem}.candle.r{right:-1.6rem}.candle{top:-5rem;width:84px}
+}
+/* his own page, on his own painted wall */
+dialog[class*=p-]{background:var(--f2) 50% 0/max(190%,74rem) auto repeat-y,var(--wall)}dialog[class*=p-] .info{background:color-mix(in srgb,var(--wall) 72%,transparent)}
+.ban{border-block:4px solid #c48a35;box-shadow:0 0 0 2px #140a04,0 1rem 1.8rem #000c,0 0 2rem color-mix(in srgb,var(--hot) 40%,transparent)}
+/* the door under the cellar */
+.below.painted{background:var(--f3) 50% 100%/var(--fw) auto no-repeat,var(--f1) 50% 0/var(--fw) auto no-repeat,var(--f2) 50% calc(var(--fw)*var(--join))/var(--fw) auto repeat-y,var(--wall);padding:calc(var(--fw)*var(--open)) 0 calc(var(--fw)*var(--sill))}
+.painted .under{width:min(100% - 3.4rem,26rem);text-shadow:0 2px 10px #000}.below.painted::before{display:none}
+.room.linus.painted{background-blend-mode:normal,normal,normal,normal,multiply,normal;--wall:#241820}.room.linus.painted{background:var(--f3) 50% 100%/var(--fw) auto no-repeat,var(--f1) 50% 0/var(--fw) auto no-repeat,var(--f2) 50% calc(var(--fw)*var(--join))/var(--fw) auto repeat-y,linear-gradient(#170e16dd,#170e16dd),var(--p) 50% 0/var(--ps) var(--wall)}
+.words .hook,.words .where{text-wrap:balance}
+footer.footer{background:linear-gradient(#000a,#000c),url(img/frames/door-mid.webp) 50% 0/var(--fw) auto,#060708}footer.footer::before{display:none}
+@media(prefers-reduced-motion:reduce){.dusk{transition:none}}
+/* big sharp copies for big screens */
+@media(min-width:1000px){
+.p-cosimo{--f1:url(img/frames/cosimo-top-xl.webp);--f2:url(img/frames/cosimo-mid-xl.webp);--f3:url(img/frames/cosimo-bot-xl.webp)}
+.p-nash{--f1:url(img/frames/nash-top-xl.webp);--f2:url(img/frames/nash-mid-xl.webp);--f3:url(img/frames/nash-bot-xl.webp)}
+.p-matthias{--f1:url(img/frames/matthias-top-xl.webp);--f2:url(img/frames/matthias-mid-xl.webp);--f3:url(img/frames/matthias-bot-xl.webp)}
+.p-johnny{--f1:url(img/frames/johnny-top-xl.webp);--f2:url(img/frames/johnny-mid-xl.webp);--f3:url(img/frames/johnny-bot-xl.webp)}
+.p-linus{--f1:url(img/frames/linus-top-xl.webp);--f2:url(img/frames/linus-mid-xl.webp);--f3:url(img/frames/linus-bot-xl.webp)}
+.p-amos{--f1:url(img/frames/amos-top-xl.webp);--f2:url(img/frames/amos-mid-xl.webp);--f3:url(img/frames/amos-bot-xl.webp)}
+.p-mickey{--f1:url(img/frames/mickey-top-xl.webp);--f2:url(img/frames/mickey-mid-xl.webp);--f3:url(img/frames/mickey-bot-xl.webp)}
+.p-door{--f1:url(img/frames/door-top-xl.webp);--f2:url(img/frames/door-mid-xl.webp);--f3:url(img/frames/door-bot-xl.webp)}
+}

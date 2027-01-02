@@ -13,7 +13,8 @@ const art=(m,el,cb)=>{el.innerHTML=empty(m);pic("men/"+m.id,s=>{el.innerHTML=`<i
 const chip=m=>`<span class="chip ${m.id}" data-chip="${m.id}" aria-hidden="true">${m.first[0]}</span>`;
 const chips=r=>$$("[data-chip]",r).forEach(c=>pic("men/"+c.dataset.chip+"-face",s=>c.innerHTML=`<img src="${s}" alt="">`));
 
-$("#rooms").innerHTML=MEN.map(m=>`<section class="room ${m.id}" id="room-${m.id}" data-room="${m.room}"><div class="wrap"><div class="port"><div class="frame"><span class="in"></span></div><img class="crest" src="img/room/crest-${m.id}.webp" width="460" height="182" alt="" loading="lazy"><span class="plate">${m.room}</span>${["l","r"].map(c=>`<span class="candle ${c}"><img src="img/room/sconce.webp" width="150" height="288" alt=""><i class="flame"></i></span>`).join("")}</div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}</p><p class="hook">${m.hook}</p><p class="where">${m.where}</p><button class="go" data-man="${m.id}">Meet ${m.first}</button></div></div><i class="fog"></i></section>`).join("");
+const PAINTED=MEN.map(m=>m.id);
+$("#rooms").innerHTML=MEN.map(m=>{const p=PAINTED.includes(m.id),still=matchMedia("(prefers-reduced-motion:reduce)").matches;return `<section class="room ${m.id}${p?" painted p-"+m.id:""}" id="room-${m.id}" data-room="${m.room}">${p?"<i class=\"dusk\"></i>":""}<div class="wrap"><div class="marquee"><picture>${still?"":`<source media="(min-width:1000px)" srcset="img/banners/${m.id}-xl.webp">`}<img src="img/banners/${m.id}.${still?"jpg":"webp"}?v=2" width="960" height="320" alt="" loading="lazy" decoding="async"></picture></div><div class="port"><div class="frame"><span class="in"></span></div><img class="crest" src="img/room/crest-${m.id}.webp" width="460" height="182" alt="" loading="lazy"><span class="plate">${m.room}</span>${p?"":["l","r"].map(c=>`<span class="candle ${c}"><img src="img/room/sconce.webp" width="150" height="288" alt=""><i class="flame"></i></span>`).join("")}</div><div class="words"><h2 class="sr">${m.name}, ${m.title}</h2><p class="hook">${m.hook}</p><p class="where">${m.where}</p><button class="go" data-man="${m.id}">Meet ${m.first}</button></div></div><i class="fog"></i></section>`}).join("");
 const frames=$$(".frame");MEN.forEach((m,i)=>art(m,frames[i].firstElementChild,look));
 
 // The more you look at him, the more solid he gets
@@ -35,7 +36,7 @@ const also=m=>{const l=MEN.filter(o=>o.ties[m.id]&&!m.ties[o.id]).map(o=>`<butto
 
 const dlg=$("#prof");let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
- const link=(window.BOT_LINKS||{})[m.id];dlg.className=m.id;
+ const link=(window.BOT_LINKS||{})[m.id];dlg.className=m.id+" p-"+m.id;
  dlg.innerHTML=`<div class="top"><button class="close">Close</button></div><div class="prof"><div class="pic man"></div><div class="info">
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="sub">${m.title}, ${m.age} forever.<br>Died ${m.died}.</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.first}</a>`:""}
